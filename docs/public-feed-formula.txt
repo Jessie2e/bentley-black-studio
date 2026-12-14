@@ -1,0 +1,1 @@
+=QUERY(IMPORTRANGE("https://docs.google.com/spreadsheets/d/PRIVATE_EVENTS_SPREADSHEET_ID/edit", "Events!A:M"), "select * where Col2 = true", 1)

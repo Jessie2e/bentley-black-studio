@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build"
+    "build": "vite build && node scripts/generate-route-html.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "esbuild src/events.ts src/components/UpcomingEvents.tsx --bundle --format=esm --platform=node --packages=external --outdir=.test-tmp && node --test tests/*.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

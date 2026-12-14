@@ -1,1 +1,41 @@
 @import "tailwindcss";
+
+:root {
+  --color-white: #ffffff;
+  --color-soft: #f3f7fb;
+  --color-pale: #d7e3ef;
+  --color-ink: #0c223b;
+  --color-navy: #123654;
+  --color-blue: #16215f;
+  --color-gold: #b38b4c;
+  --color-gold-hover: #c6a36b;
+}
+
+body { background: var(--color-white); color: var(--color-ink); }
+
+.audience-card { position: relative; transition: box-shadow .25s ease, transform .25s ease; }
+.audience-card::after { content: ''; position: absolute; inset: 7px; border: 1px solid transparent; pointer-events: none; transition: border-color .25s ease; }
+.audience-card:hover, .audience-card:focus-within { box-shadow: 0 14px 34px rgba(12,34,59,.13); transform: translateY(-3px); }
+.audience-card:hover::after, .audience-card:focus-within::after { border-color: var(--color-gold); }
+
+.discipline-feature-accent { background: #173c5c; border: 1px solid rgba(215,227,239,.14); }
+.pillar-card { padding: 1.25rem; border: 1px solid rgba(179,139,76,.18); transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease; }
+.pillar-card:hover, .pillar-card:focus-within, .pillar-card-active { background: #f4ead8; border-color: rgba(179,139,76,.55); box-shadow: 0 8px 26px rgba(12,34,59,.07); }
+.highlight-card, .pathway-item { transition: background-color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+.highlight-card:hover { background: #f6ecd9; border-color: var(--color-gold); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(12,34,59,.08); }
+.pathway-item:hover { background: #f6ecd9; }
+.focus-item { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.focus-item:hover { background: #f4ead8; border-color: var(--color-blue); color: var(--color-ink); }
+.package-card { transition: background-color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+.package-card:hover, .package-card:focus-within { background: #f4ead8; border-color: var(--color-gold); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(12,34,59,.1); }
+.contact-form-student { background: #eaf2fa; border-color: #c3d5e7; }
+.contact-form-general { background: #f7eddb; border-color: #dec8a4; }
+.contact-form select { appearance: none; padding-right: 3.25rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2316215f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1.5rem center; background-size: 16px 16px; }
+
+.events-spotlight::before { content: ''; position: absolute; inset: -45%; pointer-events: none; background: radial-gradient(ellipse 22% 18% at 36% 50%, rgba(255,245,216,.15), transparent 75%), radial-gradient(ellipse 17% 14% at 61% 45%, rgba(207,162,91,.19), transparent 76%); animation: spotlight-drift 14s ease-in-out infinite alternate; }
+@keyframes spotlight-drift { from { transform: translate(-7%, -3%) rotate(-5deg); } to { transform: translate(8%, 4%) rotate(6deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .events-spotlight::before { animation: none; }
+  .audience-card, .package-card, .highlight-card { transform: none !important; }
+}

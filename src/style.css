@@ -3,6 +3,7 @@
 :root {
   --color-white: #ffffff;
   --color-soft: #f3f7fb;
+  --color-light-blue: #e9f2fb;
   --color-pale: #d7e3ef;
   --color-ink: #0c223b;
   --color-navy: #123654;
@@ -18,7 +19,9 @@ body { background: var(--color-white); color: var(--color-ink); }
 .audience-card:hover, .audience-card:focus-within { box-shadow: 0 14px 34px rgba(12,34,59,.13); transform: translateY(-3px); }
 .audience-card:hover::after, .audience-card:focus-within::after { border-color: var(--color-gold); }
 
-.discipline-feature-accent { background: #173c5c; border: 1px solid rgba(215,227,239,.14); }
+.discipline-feature-accent::before, .highlights-band::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none; }
+.discipline-feature-accent::before { background: #1b405f; }
+.highlights-band::before { background: var(--color-light-blue); }
 .pillar-card { padding: 1.25rem; border: 1px solid rgba(179,139,76,.18); transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease; }
 .pillar-card:hover, .pillar-card:focus-within, .pillar-card-active { background: #f4ead8; border-color: rgba(179,139,76,.55); box-shadow: 0 8px 26px rgba(12,34,59,.07); }
 .highlight-card, .pathway-item { transition: background-color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease; }

@@ -762,7 +762,7 @@ function HomePage({ navigate }) {
       </section>
 
       {/* COACHING DISCIPLINES — Asymmetrical Editorial Showcase (Stage Black) */}
-      <section className="py-14 sm:py-20 bg-[var(--color-ink)] text-[var(--color-white)]">
+      <section className="py-14 sm:py-20 bg-[var(--color-ink)] text-[var(--color-white)] overflow-x-clip">
         <div className="max-w-7xl mx-auto px-6">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-14 border-b border-[var(--color-blue)]/40 mb-16">
             <div>
@@ -779,14 +779,14 @@ function HomePage({ navigate }) {
             </p>
           </Reveal>
 
-          <div className="space-y-12 sm:space-y-16 overflow-x-clip">
+          <div className="space-y-12 sm:space-y-16">
             {disciplines.map((item, idx) => {
               const isReversed = idx === 1;
               return (
                 <Reveal
                   key={item.num}
                   direction={isReversed ? 'right' : 'left'}
-                  className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center ${isReversed ? 'discipline-feature-accent p-5 sm:p-8 lg:p-10 -mx-5 sm:-mx-8 lg:-mx-10' : ''}`}
+                  className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center ${isReversed ? 'discipline-feature-accent relative isolate py-8 sm:py-10' : ''}`}
                 >
                   <div
                     className={`lg:col-span-6 ${
@@ -1024,7 +1024,7 @@ function AboutPage({ navigate }) {
       </section>
 
       {/* Biography & Teaching Philosophy (Limelight Alabaster) */}
-      <section className="py-14 sm:py-20 bg-[var(--color-white)] text-[var(--color-ink)]">
+      <section className="py-14 sm:py-20 bg-[var(--color-white)] text-[var(--color-ink)] overflow-x-clip">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14">
             <div className="lg:col-span-4">
@@ -1076,7 +1076,7 @@ function AboutPage({ navigate }) {
           </div>
 
               {/* Career Highlights Grid */}
-              <div className="mt-16 pt-10 border-t border-[var(--color-blue)]/15">
+              <div className="highlights-band relative isolate mt-16 py-12 sm:py-16">
                 <h3 className="font-serif text-2xl sm:text-3xl text-[var(--color-ink)] mb-6">
                   Verified Career &amp; Studio Highlights
                 </h3>
@@ -1282,13 +1282,13 @@ function CoachingOverviewPage({ navigate }) {
         </div>
       </section>
 
-      <section className="bg-[var(--color-soft)] text-[var(--color-ink)] py-14 border-y border-[var(--color-pale)]">
+      <section className="bg-[var(--color-light-blue)] text-[var(--color-ink)] py-14 border-y border-[var(--color-pale)]">
         <div className="max-w-7xl mx-auto px-6">
           <p className="text-xs uppercase tracking-[.25em] text-[var(--color-blue)] mb-3">Find your path</p>
           <h2 className="font-serif text-3xl sm:text-4xl mb-3">Coaching for every stage of the journey.</h2>
           <p className="max-w-2xl text-[var(--color-ink)]/75 mb-8">The three disciplines can be tailored to your experience, goals, and the performance ahead.</p>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--color-pale)] border border-[var(--color-pale)] text-sm">
-            {['Vocal Styles & Technique', 'Acting Through Song & Musical Theatre Audition Prep', 'Musical Theatre Dance Training', 'Private & Small Group Dance (up to 3)', 'Young & Beginner Performers', 'Pageant Prep', 'Veteran Performers of All Ages'].map((item, index) => <li key={item} className="pathway-item bg-[var(--color-white)] p-5 min-h-28 flex flex-col justify-between"><span className="text-xs font-serif italic text-[var(--color-gold)]">{String(index + 1).padStart(2, '0')}</span><span>{item}</span></li>)}
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--color-pale)] border border-[var(--color-pale)] text-sm">
+            {['Vocal Styles & Technique', 'Acting Through Song & Musical Theatre Audition Prep', 'Musical Theatre Dance Training', 'Private & Small Group Dance (up to 3)', 'Young & Beginner Performers', 'Pageant Prep', 'Veteran Performers of All Ages', 'Personalized Coaching for Your Goals'].map((item, index) => <li key={item} className="pathway-item bg-[var(--color-white)] p-4 sm:p-5 min-h-40 flex flex-col justify-between gap-3"><span className="text-5xl sm:text-6xl leading-none font-serif italic text-[var(--color-gold)]">{String(index + 1).padStart(2, '0')}</span><span>{item}</span></li>)}
           </ul>
         </div>
       </section>

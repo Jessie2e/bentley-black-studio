@@ -41,7 +41,7 @@ body { background: var(--color-white); color: var(--color-ink); }
 @keyframes spotlight-drift { from { transform: translate(-7%, -3%) rotate(-5deg); } to { transform: translate(8%, 4%) rotate(6deg); } }
 
 @media (min-width: 1024px) {
-  .pathways-spotlight::before { content: ''; position: absolute; z-index: 0; top: 12%; bottom: -35%; left: -7%; width: 44%; pointer-events: none; background: radial-gradient(ellipse at center, rgba(244,207,148,.5), rgba(137,181,229,.25) 38%, transparent 72%); filter: blur(18px); }
+  .pathways-spotlight::before { content: ''; position: absolute; z-index: 0; top: -22%; bottom: -65%; left: -7%; width: 44%; pointer-events: none; background: radial-gradient(ellipse at 50% 42%, rgba(244,207,148,.5), rgba(137,181,229,.25) 38%, transparent 72%); filter: blur(18px); mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 54%, transparent 88%); }
 }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .pathways-spotlight::before { animation: pathways-spotlight-sweep 16s ease-in-out infinite alternate; }

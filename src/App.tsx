@@ -1208,7 +1208,7 @@ function CoachingOverviewPage({ navigate }) {
 
   return (
     <div>
-      <section className="py-14 sm:py-20 bg-[var(--color-ink)] text-[var(--color-white)] border-b border-[var(--color-blue)]/40">
+      <section className="py-14 sm:py-20 bg-[var(--color-ink)] text-[var(--color-white)] border-b border-[var(--color-blue)]/40 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-6">
           <span className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.28em] text-[var(--color-gold)] font-medium mb-4">
             <MicAccent className="text-[var(--color-gold)]" />
@@ -1223,7 +1223,7 @@ function CoachingOverviewPage({ navigate }) {
           </p>
 
           {/* Three Visitor Pathways */}
-          <div ref={pathwaysRef} className="pathways-spotlight relative isolate flex md:grid md:grid-cols-3 gap-4 md:gap-6 mt-10 md:mt-14 pt-8 md:pt-12 border-t border-[var(--color-blue)]/40 overflow-x-auto lg:overflow-hidden snap-x snap-mandatory pb-3" aria-label="Coaching pathways">
+          <div ref={pathwaysRef} className="pathways-spotlight relative isolate flex md:grid md:grid-cols-3 gap-4 md:gap-6 mt-10 md:mt-14 pt-8 md:pt-12 border-t border-[var(--color-blue)]/40 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-3" aria-label="Coaching pathways">
             {pathways.map((p) => (
               <div key={p.audience} tabIndex={0} className="relative z-10 min-w-[78%] sm:min-w-[45%] md:min-w-0 snap-start bg-[var(--color-blue)]/90 lg:bg-[var(--color-blue)]/80 border border-[var(--color-blue)]/50 p-5 md:p-6">
                 <span className="text-xs uppercase tracking-[0.22em] text-[var(--color-gold)] font-semibold block mb-2">

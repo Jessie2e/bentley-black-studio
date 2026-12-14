@@ -13,7 +13,9 @@
 - Production image: `public/assets/bentley-social-2026.jpg` (1200 × 630, 80,299 bytes, JPEG).
 - Visual review: brand name and coaching purpose are legible at small size. The portrait and text have safe margins for modest edge crops; the portrait's lower leg can crop without losing the face or name. Navy/white/gold contrast was inspected.
 - Root and four public routes have generated HTML with route-specific title, description, canonical URL, Open Graph URL, Twitter title/description, absolute HTTPS image URL, image type, dimensions, and descriptive alt text. React also updates these on client-side navigation.
-- Production HTTP, MIME, crawler and debugger checks will be recorded after the `main` deployment is ready.
+- The `main` deployment at `c8b1966` was verified at the established Vercel address. Root, About, Coaching, Book, Contact, `robots.txt`, and `sitemap.xml` returned HTTP 200. About and Contact returned the expected route-specific title, canonical and OG URL in server HTML.
+- The social image returned HTTP 200 with `image/jpeg` and 1200 × 630 dimensions. Facebook, X/Twitter, and LinkedIn crawler user agents each received HTTP 200 and `image/jpeg`.
+- Meta Sharing Debugger fetched the root URL and displayed the correct image preview. It reported a missing `fb:app_id` property; no Facebook app ID was supplied, and the preview rendered without one. Platform caches can vary after later changes; use “Scrape Again” in the debugger if a stale card appears.
 
 ## Site checks
 

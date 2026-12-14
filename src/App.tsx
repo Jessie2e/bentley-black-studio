@@ -38,9 +38,9 @@ import {
 const STUDIO_BRAND_LOGOS = {
   wordmark: {
     id: 'L1',
-    filename: 'bentley-original-logo.avif',
-    src: '/assets/bentley-original-logo.avif',
-    alt: 'The Bentley Black Studio original logo',
+    filename: 'bentley-logo-transparent.png',
+    src: '/assets/bentley-logo-transparent.png',
+    alt: 'The Bentley Black Studio logo with microphone and blue underline',
     usage: 'Header Navigation & Footer Brand Signature',
   },
   micStand: {
@@ -316,14 +316,15 @@ function StudioWordmark({ light = true, size = 'md', showMic = false }) {
       )}
 
       {!logoFailed ? (
-        <img
-          src={STUDIO_BRAND_LOGOS.wordmark.src}
-          alt={STUDIO_BRAND_LOGOS.wordmark.alt}
-          onError={() => setLogoFailed(true)}
-          className={`${imgHeightClass} w-auto object-contain transition-opacity duration-300 relative z-0 ${
-            ''
-          }`}
-        />
+        <span className={`${imgHeightClass} relative inline-block shrink-0 overflow-hidden`} style={{ aspectRatio: '1099 / 501' }}>
+          <img
+            src={STUDIO_BRAND_LOGOS.wordmark.src}
+            alt={STUDIO_BRAND_LOGOS.wordmark.alt}
+            onError={() => setLogoFailed(true)}
+            className="absolute max-w-none w-auto"
+            style={{ height: '249%', top: '-82.4%', left: '-14%' }}
+          />
+        </span>
       ) : (
         /* Distressed Typewriter 4-Line Stacked Fallback matching Bentley's PNG mark */
         <span

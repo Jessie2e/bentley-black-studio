@@ -52,6 +52,24 @@ const STUDIO_BRAND_LOGOS = {
   },
 };
 
+function MicAccent({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      className={`studio-mic-icon ${className}`}
+    >
+      <g transform="rotate(45 24 24)">
+        <circle cx="24" cy="10" r="8" />
+        <path d="M20 20 H28 L27 35 C26.8 38 25.5 39.5 24 40 C22.5 39.5 21.2 38 21 35 Z" />
+        <path d="M24 40 C24 43 20 43 19 46" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
+
 const STUDIO_ASSETS = {
   heroStage: {
     id: '01',
@@ -588,7 +606,7 @@ function HomePage({ navigate }) {
             {/* Editorial Typography Column */}
             <div className="lg:col-span-7 order-1">
               <div className="inline-flex items-center gap-3 mb-6">
-                <span className="w-8 h-px bg-[var(--color-gold)]" />
+                <MicAccent className="text-[var(--color-gold)]" />
                 <span className="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[var(--color-gold)] font-medium">
                   The Bentley Black Studio / Memphis, Tennessee
                 </span>
@@ -812,7 +830,7 @@ function HomePage({ navigate }) {
                       <span className="font-serif italic text-3xl sm:text-4xl text-[var(--color-gold)]">
                         {item.num}
                       </span>
-                      <span className="h-px w-12 bg-[var(--color-blue)]" />
+                      <span className="h-px w-12 bg-[var(--color-white)]" />
                       <span className="text-[11px] uppercase tracking-[0.24em] text-[var(--color-pale)]">
                         Memphis Studio Coaching
                       </span>
@@ -1001,7 +1019,8 @@ function AboutPage({ navigate }) {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
-              <span className="text-xs uppercase tracking-[0.28em] text-[var(--color-gold)] font-medium block mb-4">
+              <span className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.28em] text-[var(--color-gold)] font-medium mb-4">
+                <MicAccent className="text-[var(--color-white)]" />
                 About Bentley Black
               </span>
               <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02] mb-6">
@@ -1191,7 +1210,8 @@ function CoachingOverviewPage({ navigate }) {
     <div>
       <section className="py-14 sm:py-20 bg-[var(--color-ink)] text-[var(--color-white)] border-b border-[var(--color-blue)]/40">
         <div className="max-w-7xl mx-auto px-6">
-          <span className="text-xs uppercase tracking-[0.28em] text-[var(--color-gold)] font-medium block mb-4">
+          <span className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.28em] text-[var(--color-gold)] font-medium mb-4">
+            <MicAccent className="text-[var(--color-gold)]" />
             The Bentley Black Studio • Memphis, TN
           </span>
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02] max-w-4xl mb-6">
@@ -1203,9 +1223,9 @@ function CoachingOverviewPage({ navigate }) {
           </p>
 
           {/* Three Visitor Pathways */}
-          <div ref={pathwaysRef} className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 mt-10 md:mt-14 pt-8 md:pt-12 border-t border-[var(--color-blue)]/40 overflow-x-auto snap-x snap-mandatory pb-3" aria-label="Coaching pathways">
+          <div ref={pathwaysRef} className="pathways-spotlight relative isolate flex md:grid md:grid-cols-3 gap-4 md:gap-6 mt-10 md:mt-14 pt-8 md:pt-12 border-t border-[var(--color-blue)]/40 overflow-x-auto lg:overflow-hidden snap-x snap-mandatory pb-3" aria-label="Coaching pathways">
             {pathways.map((p) => (
-              <div key={p.audience} tabIndex={0} className="min-w-[78%] sm:min-w-[45%] md:min-w-0 snap-start bg-[var(--color-blue)]/90 border border-[var(--color-blue)]/50 p-5 md:p-6">
+              <div key={p.audience} tabIndex={0} className="relative z-10 min-w-[78%] sm:min-w-[45%] md:min-w-0 snap-start bg-[var(--color-blue)]/90 lg:bg-[var(--color-blue)]/80 border border-[var(--color-blue)]/50 p-5 md:p-6">
                 <span className="text-xs uppercase tracking-[0.22em] text-[var(--color-gold)] font-semibold block mb-2">
                   {p.audience}
                 </span>
@@ -1304,7 +1324,7 @@ function CoachingOverviewPage({ navigate }) {
 function BookPage() {
   return <div className="bg-[var(--color-soft)] text-[var(--color-ink)] min-h-[70vh]">
     <section className="max-w-5xl mx-auto px-6 py-16 sm:py-24">
-      <p className="text-xs uppercase tracking-[.25em] text-[var(--color-blue)] mb-3">Coaching & booking</p>
+      <p className="inline-flex items-center gap-3 text-xs uppercase tracking-[.25em] text-[var(--color-blue)] mb-3"><MicAccent className="text-[var(--color-gold)]" />Coaching & booking</p>
       <h1 className="font-serif text-5xl sm:text-6xl mb-8">Begin with a conversation.</h1>
       <BookingPanel bookingUrl={import.meta.env.VITE_BOOKING_URL} />
     </section>
@@ -1314,7 +1334,7 @@ function BookPage() {
 function ContactPage() {
   return <div className="bg-[var(--color-soft)] text-[var(--color-ink)]">
     <section className="max-w-7xl mx-auto px-6 py-14 sm:py-20">
-      <p className="text-xs uppercase tracking-[.25em] text-[var(--color-blue)] mb-3">Contact & inquiry</p>
+      <p className="inline-flex items-center gap-3 text-xs uppercase tracking-[.25em] text-[var(--color-blue)] mb-3"><MicAccent className="text-[var(--color-gold)]" />Contact & inquiry</p>
       <h1 className="font-serif text-5xl sm:text-6xl mb-5">Let’s talk about what’s next.</h1>
       <p className="max-w-2xl leading-relaxed mb-10">The Bentley Black Studio · 6945 Amberly Road · Memphis, TN</p>
       <div className="grid lg:grid-cols-2 gap-6"><StudentInquiryForm /><GeneralContactForm /></div>

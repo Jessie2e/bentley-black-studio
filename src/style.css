@@ -14,6 +14,8 @@
 
 body { background: var(--color-white); color: var(--color-ink); }
 
+.studio-mic-icon { display: inline-block; flex: none; width: var(--mic-icon-size, 1.125rem); height: var(--mic-icon-size, 1.125rem); transform: rotate(var(--mic-icon-rotation, 0deg)); }
+
 .audience-card { position: relative; transition: box-shadow .25s ease, transform .25s ease; }
 .audience-card::after { content: ''; position: absolute; inset: 7px; border: 1px solid transparent; pointer-events: none; transition: border-color .25s ease; }
 .audience-card:hover, .audience-card:focus-within { box-shadow: 0 14px 34px rgba(12,34,59,.13); transform: translateY(-3px); }
@@ -37,6 +39,14 @@ body { background: var(--color-white); color: var(--color-ink); }
 
 .events-spotlight::before { content: ''; position: absolute; inset: -45%; pointer-events: none; background: radial-gradient(ellipse 22% 18% at 36% 50%, rgba(255,245,216,.15), transparent 75%), radial-gradient(ellipse 17% 14% at 61% 45%, rgba(207,162,91,.19), transparent 76%); animation: spotlight-drift 14s ease-in-out infinite alternate; }
 @keyframes spotlight-drift { from { transform: translate(-7%, -3%) rotate(-5deg); } to { transform: translate(8%, 4%) rotate(6deg); } }
+
+@media (min-width: 1024px) {
+  .pathways-spotlight::before { content: ''; position: absolute; z-index: 0; top: 12%; bottom: -35%; left: -7%; width: 44%; pointer-events: none; background: radial-gradient(ellipse at center, rgba(244,207,148,.5), rgba(137,181,229,.25) 38%, transparent 72%); filter: blur(18px); }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .pathways-spotlight::before { animation: pathways-spotlight-sweep 16s ease-in-out infinite alternate; }
+}
+@keyframes pathways-spotlight-sweep { from { transform: translateX(0); } to { transform: translateX(172%); } }
 
 @media (prefers-reduced-motion: reduce) {
   .events-spotlight::before { animation: none; }
